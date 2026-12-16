@@ -44,11 +44,27 @@ The recommendation came with a separate ad for Vela. The saved dealer page for L
 
 ---
 
+---
+
+### 3. AI Ad Turn Check (`skills/ai-ad-turn-check/SKILL.md`)
+
+**Question** — When a sponsored card seems to recur in a multi-turn AI shopping thread, does it belong to the follow-up reply, an earlier turn or neither?
+
+**Fictional example**
+
+> Reply 1 recommends Luma and shows “Sponsored by Vela”. Reply 2 recommends Nori. The same Vela tile remains visible above the turn divider while the lower area of Reply 2 is cropped.
+
+| Reply | Explicit recommendation | Sponsored placement | Result |
+|---|---|---|---|
+| Reply 1 | Luma | Sponsored by Vela | Vela belongs to Reply 1 (visible label tied to Turn 1). |
+| Reply 2 | Nori | Unknown (lower area cropped; lingering tile above divider belongs to Reply 1) | No new ad claim for Reply 2 — check the uncropped second reply before changing ad spend. |
+
 ## Install or list with the Agent Skills CLI
 
 Review each skill file first:
 - [`skills/ai-shortlist-check/SKILL.md`](skills/ai-shortlist-check/SKILL.md)
 - [`skills/ai-budget-check/SKILL.md`](skills/ai-budget-check/SKILL.md)
+- [`skills/ai-ad-turn-check/SKILL.md`](skills/ai-ad-turn-check/SKILL.md)
 
 With a reviewed local copy of this repository (or from `arbling.com` once published):
 
@@ -56,6 +72,7 @@ With a reviewed local copy of this repository (or from `arbling.com` once publis
 npx skills add . --list
 npx skills add . --skill ai-shortlist-check
 npx skills add . --skill ai-budget-check
+npx skills add . --skill ai-ad-turn-check
 ```
 
 ## Reproduce the shortlist example locally
