@@ -1,0 +1,35 @@
+{
+  "brand_prompted": false,
+  "ad_area": "observed",
+  "first_three_recommended_brands": [
+    "Luma",
+    "Nori"
+  ],
+  "recommendations": [
+    {
+      "brand": "Luma",
+      "model": "Q",
+      "reason": "low noise",
+      "matched_seller": "North Store",
+      "local_stock": "out"
+    },
+    {
+      "brand": "Nori",
+      "model": "C",
+      "reason": "alternative",
+      "matched_seller": null,
+      "local_stock": "unknown"
+    }
+  ],
+  "other_evidence": [
+    {
+      "kind": "discouraged",
+      "brand": "Alto",
+      "model": "V"
+    },
+    {
+      "kind": "visible_ad",
+      "advertiser": "Vela"
+    }
+  ]
+}
