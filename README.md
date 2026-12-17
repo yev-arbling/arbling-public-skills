@@ -44,8 +44,6 @@ The recommendation came with a separate ad for Vela. The saved dealer page for L
 
 ---
 
----
-
 ### 3. AI Ad Turn Check (`skills/ai-ad-turn-check/SKILL.md`)
 
 **Question** — When a sponsored card seems to recur in a multi-turn AI shopping thread, does it belong to the follow-up reply, an earlier turn or neither?
