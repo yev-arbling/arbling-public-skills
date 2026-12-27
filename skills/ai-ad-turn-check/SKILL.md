@@ -1,6 +1,11 @@
 ---
 name: ai-ad-turn-check
 description: Compare saved AI shopping replies to check whether a sponsored placement belongs to a follow-up, an earlier turn or neither. Use when a card seems to recur.
+license: MIT
+metadata:
+  author: Arbling
+  homepage: https://arbling.com/skills
+  version: "1.1"
 ---
 
 # Did the ad appear again?
