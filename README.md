@@ -1,6 +1,6 @@
-# Arbling agent skills: check a saved AI buying answer
+# Arbling Agent Skills: check a saved AI shopping answer or B2B brief
 
-Three free Agent Skills for sales, marketing and commerce teams. Give a skill one saved answer from ChatGPT, Gemini, Perplexity or another AI assistant, and it tells you what that answer really shows.
+Three free Agent Skills for sales, marketing and commerce teams. They help you read one saved AI shopping answer, from ChatGPT or another assistant, or one B2B buying brief: which products were recommended, who set the budget, and which reply an ad belongs to. An Agent Skill is a short text file, `SKILL.md`, with instructions that Claude Code, Codex, Gemini CLI and other assistants can follow.
 
 | Skill | The question it answers |
 |---|---|
@@ -8,7 +8,7 @@ Three free Agent Skills for sales, marketing and commerce teams. Give a skill on
 | [`ai-budget-check`](skills/ai-budget-check/SKILL.md) | Did the budget in an AI form or a B2B brief come from the buyer, a preset or a later edit? |
 | [`ai-ad-turn-check`](skills/ai-ad-turn-check/SKILL.md) | Does a sponsored card belong to this reply, to an earlier one or to neither? |
 
-The skills run no script, browse nothing and need no Arbling account or API key. They work only on what you paste. Whatever you share with an assistant is subject to that service's data policies, so remove personal, confidential and customer information first.
+The three files contain no script and need no Arbling account or API key. They tell the assistant to use only the evidence you supply, to open no links and to contact nobody. Whatever you share with an assistant is subject to that service's data policies, so remove personal, confidential and customer information first.
 
 Made by [Arbling](https://arbling.com). The same skills with their examples: [arbling.com/skills](https://arbling.com/skills).
 
@@ -20,17 +20,23 @@ With Node.js 22.20 or newer:
 npx skills add https://arbling.com
 ```
 
-The [`skills`](https://github.com/vercel-labs/skills) tool asks which skill to install and for which assistant. To say it in one line:
+or the same three files from this repository:
+
+```sh
+npx skills add yev-arbling/arbling-public-skills
+```
+
+The open-source [`skills`](https://github.com/vercel-labs/skills) tool asks which skills to install and for which assistant. Add `--list` to look without installing. To name one skill and one assistant in the command:
 
 ```sh
 npx skills add https://arbling.com --skill ai-shortlist-check --agent claude-code
 ```
 
-Use `--agent codex` or `--agent gemini-cli` for Codex or Gemini CLI. The same files install from this repository:
+Use `--agent codex` for Codex and `--agent gemini-cli` for Gemini CLI.
 
-```sh
-npx skills add yev-arbling/arbling-public-skills
-```
+**Start a skill.** Type `/ai-shortlist-check` in Claude Code or `$ai-shortlist-check` in Codex, then paste one saved answer with personal details removed. Gemini CLI offers the skill when your request matches it.
+
+**No Node.js?** Copy the folder `skills/ai-shortlist-check` into `~/.claude/skills/` for Claude Code, or into `~/.agents/skills/` for Codex and Gemini CLI.
 
 **No terminal?** Open a skill file from the table above, copy its text into your assistant, and paste one redacted answer under it.
 
