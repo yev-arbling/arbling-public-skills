@@ -1,0 +1,3 @@
+interface:
+  display_name: "AI Shortlist Check"
+  short_description: "See which products a saved AI answer recommended"

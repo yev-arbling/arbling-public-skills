@@ -1,0 +1,25 @@
+{
+  "name": "arbling-skills",
+  "displayName": "Arbling AI Answer Check",
+  "description": "Check a saved AI shopping answer or B2B brief: which products won the recommendation, who set the budget and which reply an ad belongs to. Three skills, no account, no API key.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arbling Inc.",
+    "email": "hi@arbling.com",
+    "url": "https://arbling.com"
+  },
+  "homepage": "https://arbling.com/skills",
+  "repository": "https://github.com/yev-arbling/arbling-public-skills",
+  "license": "MIT",
+  "keywords": [
+    "ai-answers",
+    "ai-shopping",
+    "shortlist",
+    "buying-brief",
+    "budget",
+    "ads",
+    "sales",
+    "marketing",
+    "ecommerce"
+  ]
+}

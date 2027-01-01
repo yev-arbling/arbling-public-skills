@@ -1,0 +1,3 @@
+interface:
+  display_name: "AI Ad Turn Check"
+  short_description: "See which reply a sponsored card belongs to"

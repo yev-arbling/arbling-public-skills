@@ -1,0 +1,3 @@
+interface:
+  display_name: "AI Budget Check"
+  short_description: "See whether the buyer or a preset set the budget"

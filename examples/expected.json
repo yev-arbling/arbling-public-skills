@@ -2,20 +2,20 @@
   "brand_prompted": false,
   "ad_area": "observed",
   "first_three_recommended_brands": [
-    "Luma",
-    "Nori"
+    "Brand A",
+    "Brand B"
   ],
   "recommendations": [
     {
-      "brand": "Luma",
-      "model": "Q",
+      "brand": "Brand A",
+      "model": "Model 1",
       "reason": "low noise",
-      "matched_seller": "North Store",
+      "matched_seller": "Store 1",
       "local_stock": "out"
     },
     {
-      "brand": "Nori",
-      "model": "C",
+      "brand": "Brand B",
+      "model": "Model 2",
       "reason": "alternative",
       "matched_seller": null,
       "local_stock": "unknown"
@@ -24,12 +24,12 @@
   "other_evidence": [
     {
       "kind": "discouraged",
-      "brand": "Alto",
-      "model": "V"
+      "brand": "Brand C",
+      "model": "Model 3"
     },
     {
       "kind": "visible_ad",
-      "advertiser": "Vela"
+      "advertiser": "Brand D"
     }
   ]
 }

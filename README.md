@@ -34,6 +34,12 @@ npx skills add https://arbling.com --skill ai-shortlist-check --agent claude-cod
 
 Use `--agent codex` for Codex and `--agent gemini-cli` for Gemini CLI.
 
+**As one plugin.** The repository is also a plugin for Claude, ChatGPT, Codex and Cursor: `plugin.json` and `.claude-plugin/plugin.json` stand at its root, the three skills under `skills/`. In Claude Code:
+
+```text
+/plugin install arbling-skills --marketplace yev-arbling/arbling-public-skills
+```
+
 **Start a skill.** Type `/ai-shortlist-check` in Claude Code or `$ai-shortlist-check` in Codex, then paste one saved answer with personal details removed. Gemini CLI offers the skill when your request matches it.
 
 **No Node.js?** Copy the folder `skills/ai-shortlist-check` into `~/.claude/skills/` for Claude Code, or into `~/.agents/skills/` for Codex and Gemini CLI.
@@ -44,26 +50,26 @@ Use `--agent codex` for Codex and `--agent gemini-cli` for Gemini CLI.
 
 ### AI Shortlist Check
 
-A fictional example:
+An example:
 
 > Buyer: I want a quiet countertop cooler.
 >
-> Assistant: I would choose Luma Q for its low noise. Nori C is an alternative. Avoid Alto V for this room.
+> Assistant: I would choose Brand A Model 1 for its low noise. Brand B Model 2 is an alternative. Avoid Brand C Model 3 for this room.
 
-The answer links to a dealer for Luma Q. A separate tile reads "Sponsored by Vela". The saved page of the linked dealer shows no local stock.
+The answer links to a dealer for Brand A Model 1. A separate tile reads "Sponsored by Brand D". The saved page of the linked dealer shows no local stock.
 
 | Evidence | Result |
 |---|---|
-| Luma Q | First choice for noise. Shortlisted (Luma). The linked dealer was out of stock in the saved snapshot. |
-| Nori C | Second option. Shortlisted (Nori). Local availability unknown: no seller snapshot was supplied. |
-| Alto V | Discouraged, so left off the shortlist. |
-| Vela | A separate sponsored tile: recorded as an advertiser, not a recommendation. |
+| Brand A Model 1 | First choice for noise. Shortlisted (Brand A). The linked dealer was out of stock in the saved snapshot. |
+| Brand B Model 2 | Second option. Shortlisted (Brand B). Local availability unknown: no seller snapshot was supplied. |
+| Brand C Model 3 | Discouraged, so left off the shortlist. |
+| Brand D | A separate sponsored tile: recorded as an advertiser, not a recommendation. |
 
-**Before changing price:** see whether another local dealer has the exact Luma Q in stock before offering a discount.
+**Before changing price:** see whether another local dealer has the exact Brand A Model 1 in stock before offering a discount.
 
 ### AI Budget Check
 
-A fictional B2B example. A Toronto firm asks for a payroll review. A saved intake form shows CAD 5,000 preselected. Later in the thread, the buyer writes: "Up to CAD 3,000 for the initial review."
+A B2B example. A firm in Toronto asks for a payroll review. A saved intake form shows CAD 5,000 preselected. Later in the thread, the buyer writes: "Up to CAD 3,000 for the initial review."
 
 | Amount | Source | Result |
 |---|---|---|
@@ -74,12 +80,12 @@ A fictional B2B example. A Toronto firm asks for a payroll review. A saved intak
 
 ### AI Ad Turn Check
 
-A fictional example. Reply 1 recommends Luma and shows "Sponsored by Vela". Reply 2 recommends Nori. The same Vela tile remains visible above the turn divider while the lower area of Reply 2 is cropped.
+An example. Reply 1 recommends Brand A and shows "Sponsored by Brand D". Reply 2 recommends Brand B. The same Brand D tile remains visible above the turn divider while the lower area of Reply 2 is cropped.
 
 | Reply | What the reply shows | Result |
 |---|---|---|
-| Reply 1 | Recommends Luma. Sponsored placement: "Sponsored by Vela". | Vela belongs to Reply 1: a visible label tied to that turn. |
-| Reply 2 | Recommends Nori. Sponsored placement unknown: the lower area is cropped, and the tile left above the divider belongs to Reply 1. | No new ad claim for Reply 2. |
+| Reply 1 | Recommends Brand A. Sponsored placement: "Sponsored by Brand D". | Brand D belongs to Reply 1: a visible label tied to that turn. |
+| Reply 2 | Recommends Brand B. Sponsored placement unknown: the lower area is cropped, and the tile left above the divider belongs to Reply 1. | No new ad claim for Reply 2. |
 
 **Before changing ad spend:** look at the uncropped second reply.
 
@@ -101,11 +107,15 @@ py -3 -m unittest discover -s tests
 
 The tool reads one answer that a person has already labelled, and puts the evidence in order. It does not read raw text and does not check a live listing. See [`examples/cooler.json`](examples/cooler.json) and [`examples/expected.json`](examples/expected.json).
 
-## What one saved answer can show
+## From one answer to every week
 
-One saved reply supports a narrow finding about that reply. A visible ad does not show a click or a sale, a preset form value does not show a buyer's budget, and without a seller snapshot local stock stays unknown. Running these checks promises no gain in AI visibility or sales.
+The three checks show who was recommended, where a budget came from and which reply an ad belongs to. To follow shortlists week by week across markets and product lines, see [Arbling Enterprise](https://arbling.com/enterprise?utm_source=github&utm_medium=referral&utm_campaign=arbling_public_skills).
 
-To follow shortlists week by week across markets and product lines, see [Arbling Enterprise](https://arbling.com/enterprise?utm_source=github&utm_medium=referral&utm_campaign=arbling_public_skills).
+## Data, privacy and support
+
+The plugin holds three skills. It calls no server and stores nothing. The folder also holds an offline example tool, `tools/check.py`, which runs only when you run it. [Privacy](https://arbling.com/privacy), [terms](https://arbling.com/terms), support: hi@arbling.com.
+
+If a skill does not start, type its full name, `/arbling-skills:ai-shortlist-check` in Claude, and paste the answer in the same message.
 
 ## License
 

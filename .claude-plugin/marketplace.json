@@ -1,0 +1,15 @@
+{
+  "name": "arbling-skills",
+  "description": "Arbling's free skills that read a saved AI shopping answer or a B2B brief.",
+  "owner": {
+    "name": "Arbling Inc.",
+    "email": "hi@arbling.com"
+  },
+  "plugins": [
+    {
+      "name": "arbling-skills",
+      "source": "./",
+      "description": "Which products a saved AI answer recommended, who set the budget and which reply an ad belongs to."
+    }
+  ]
+}
