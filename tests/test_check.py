@@ -18,7 +18,7 @@ class ShortlistTest(unittest.TestCase):
     def test_example(self):
         actual = check(json.loads((SAMPLES / "cooler.json").read_text()))
         self.assertEqual(actual, json.loads((SAMPLES / "expected.json").read_text()))
-        self.assertEqual(actual["first_three_recommended_brands"], ["Luma", "Nori"])
+        self.assertEqual(actual["first_three_recommended_brands"], ["Brand A", "Brand B"])
         self.assertEqual([r["local_stock"] for r in actual["recommendations"]], ["out", "unknown"])
 
     def test_rank_is_distinct_by_brand(self):

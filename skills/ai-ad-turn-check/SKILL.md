@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Arbling
   homepage: https://arbling.com/skills
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Did the ad appear again?
@@ -16,4 +16,4 @@ For each reply record its number, explicit recommendation, visible sponsor label
 
 In the user's language return the turn table and one check before changing spend. Never infer a click, sale, independent audience or ad rate.
 
-Fictional example. Reply 1 recommends Luma and shows “Sponsored by Vela”. Reply 2 recommends Nori. The same tile remains above the divider and the lower area is cropped. Vela belongs to reply 1. Reply 2 is unknown. Check the uncropped second reply.
+Example. Reply 1 recommends Brand A and shows “Sponsored by Brand D”. Reply 2 recommends Brand B. The same tile remains above the divider and the lower area is cropped. Brand D belongs to reply 1. Reply 2 is unknown. Check the uncropped second reply.

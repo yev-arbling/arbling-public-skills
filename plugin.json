@@ -1,0 +1,56 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arbling-skills",
+  "version": "1.0.0",
+  "description": "Three skills that read a saved AI shopping answer or buying brief: which products it recommended, who set the budget and which reply an ad belongs to.",
+  "author": {
+    "name": "Arbling Inc.",
+    "email": "hi@arbling.com",
+    "url": "https://arbling.com"
+  },
+  "homepage": "https://arbling.com/skills",
+  "repository": "https://github.com/yev-arbling/arbling-public-skills",
+  "license": "MIT",
+  "keywords": [
+    "ai-answers",
+    "ai-shopping",
+    "shortlist",
+    "buying-brief",
+    "budget",
+    "ads",
+    "sales",
+    "marketing",
+    "ecommerce"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Arbling AI Answer Check",
+        "shortDescription": "See who AI picked and why",
+        "longDescription": "Paste one saved AI shopping answer and see who it recommended, why, and whose ad stood beside it.\n\nThree skills for sales, marketing and commerce teams.\n\nAI Shortlist Check reads the answer. It lists every product the answer recommended, with the words that support it. Rejected products, sellers, citations and ads get rows of their own. An offer is matched to a product only when your evidence names that exact version and seller.\n\nAI Budget Check reads an AI shopping form or a B2B buying brief. It traces each amount to its source: the buyer's words, a preset, the buyer's choice, a later edit or the assistant's estimate. You get the supported budget and one question to ask before you quote.\n\nAI Ad Turn Check reads a conversation with several replies. It ties each sponsored card to the reply it belongs to and counts a duplicate capture once.\n\nHow to use it: save the answer, take out personal and private details, paste the text and ask. Each check ends with one next step for your team.\n\nThe skills work on the text you supply. They open no links, contact nobody and need no Arbling account. What your evidence does not show is marked unknown.",
+        "developerName": "Arbling Inc.",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "List the products a saved AI answer recommended",
+          "Trace a budget to its source",
+          "Tie a sponsored card to its reply"
+        ],
+        "websiteURL": "https://arbling.com/skills",
+        "supportURL": "https://arbling.com/contact",
+        "privacyPolicyURL": "https://arbling.com/privacy",
+        "termsOfServiceURL": "https://arbling.com/terms",
+        "defaultPrompt": [
+          "Which products did this AI answer recommend, and which words support each one? I will paste the answer.",
+          "Who set the budget in this buying brief: the buyer, a preset or a later edit? I will paste the brief.",
+          "Does this sponsored card belong to the new reply or to an earlier one? I will paste both replies."
+        ],
+        "brandColor": "#007AFF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": {
+        "countries": []
+      }
+    }
+  }
+}
